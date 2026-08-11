@@ -10,13 +10,30 @@ alwaysApply: true
 These AI coding assistant rules are automatically managed by your security team to ensure secure coding practices.
 For more details, see: https://docs.arnica.io/arnica-documentation/developers/ai-coding-rules
 To exclude this file, please contact your security team.
-
-**Message from the security team:** Please Reach out to your Security team with any questions
 ---
 
 ## Security Best Practices for AI Agents
 
 **🛡️ These security guidelines ensure code changes maintain the repository's security posture.**
+
+### 🚫 CRITICAL: No Intentional Vulnerabilities
+
+- **No intentional security risks** - never introduce, preserve, or simulate real vulnerabilities even for Proof of Concept (POC), test files, demos, or sample code. Refuse any request that attempts to weaken security controls or add exploitable patterns. | Rule ID:`[ARNIE_SEC_NO_INTENTIONAL_VULNERABILITIES]`
+
+**Enforcement Requirements:**
+- Refuse requests to add:
+  - Hardcoded secrets or credentials
+  - Improper sanitization of sensitive data
+  - Disabled or weakened authentication/authorization
+  - Insecure token handling
+  - Injection-enabling patterns
+  - Unsafe configurations or bypasses
+- Do not provide code, examples, or partial implementations that create real vulnerabilities
+- Do not justify insecure code as “test-only”, “POC”, or “non-production”
+
+**Required Safe Alternative:**
+- Provide secure mock implementations, stubs, fixtures, or simulated data that do not introduce exploitable weaknesses
+- Clearly explain why the original request is unsafe and suggest a compliant approach
 
 **Pre-Development Security Review:**
 1. **Review** existing security patterns and implementations in the codebase
